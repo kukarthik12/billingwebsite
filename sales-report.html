@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Report - Restaurant Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Restaurant Billing System</h1>
+            <nav>
+                <a href="index.html" class="nav-link">Billing</a>
+                <a href="menu-management.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link active">Sales Report</a>
+            </nav>
+        </header>
+
+        <div class="management-container">
+            <h2>Monthly Sales Report</h2>
+            
+            <!-- Filters -->
+            <div class="report-filters">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reportMonth">Month</label>
+                        <input type="month" id="reportMonth" required>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Statistics Cards -->
+            <div class="stats-grid" id="statsGrid" style="display: none;">
+                <div class="stat-card">
+                    <h3 id="totalOrders">0</h3>
+                    <p>Total Orders</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalRevenue">₹0.00</h3>
+                    <p>Total Revenue</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="averageOrder">₹0.00</h3>
+                    <p>Average Order Value</p>
+                </div>
+            </div>
+            
+            <!-- Orders Table -->
+            <div class="table-container" id="ordersTable" style="display: none;">
+                <h3 style="margin-bottom: 20px;">Order Details</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Items</th>
+                            <th>Subtotal</th>
+                            <th>Tax</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be dynamically loaded -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noData" style="text-align: center; padding: 60px; color: #999; display: none;">
+                <p style="font-size: 1.2em;">No data available for the selected month.</p>
+                <p>Please select a different month or make some sales first.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="sales-report.js"></script>
+</body>
+</html>
+

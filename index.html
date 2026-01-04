@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Billing System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Restaurant Billing System</h1>
+            <nav>
+                <a href="index.html" class="nav-link active">Billing</a>
+                <a href="menu-management.html" class="nav-link">Manage Menu</a>
+                <a href="sales-report.html" class="nav-link">Sales Report</a>
+            </nav>
+        </header>
+
+        <div class="main-content">
+            <!-- Menu Section -->
+            <section class="menu-section">
+                <h2>Menu Items</h2>
+                <div class="menu-grid" id="menuGrid">
+                    <!-- Menu items will be dynamically loaded -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <aside class="cart-section">
+                <h2>Bill</h2>
+                <div class="cart-items" id="cartItems">
+                    <p class="empty-cart">Cart is empty</p>
+                </div>
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (5%):</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="total-row total-final">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn btn-secondary" id="clearCart">Clear Cart</button>
+                    <button class="btn btn-primary" id="generateQR">Pay Now (QR Code)</button>
+                    <button class="btn btn-success" id="printBill">Print Bill</button>
+                </div>
+                
+                <!-- QR Code Modal -->
+                <div id="qrModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Scan to Pay</h3>
+                        <div id="qrcode"></div>
+                        <p>Total Amount: <strong id="qrAmount">₹0.00</strong></p>
+                        <button class="btn btn-primary" id="confirmPayment">Confirm Payment</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
